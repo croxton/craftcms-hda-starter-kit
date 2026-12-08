@@ -15,12 +15,30 @@ export default class ComponentFactory extends BoosterFactory {
     const type = el.dataset.type ?? 'local'; // default
     const component = el.dataset[this.extension];
     const strategy = el.dataset.load ?? null;
-    const selector = el.getAttribute('id') ? '#' + el.getAttribute('id') : null;
-    if (selector === null) {
-      return console.warn(
-        `Booster Pack: an instance of ${component} doesn't have an ID attribute. Skipping.`,
-      );
+    const id = el.getAttribute('id');
+
+    if (!/^[A-Za-z0-9]+$/.test(component)) {
+      console.warn(`Booster Pack: invalid component name "${component}". Skipping.`);
+      return;
     }
+
+    if (!id) {
+      console.warn(`Booster Pack: an instance of ${component} doesn't have an ID attribute. Skipping.`);
+      return;
+    }
+
+    const selector = `#${CSS.escape(id)}`;
+
+    // prevent duplicate component instances for the same dom element
+    if (
+      this.loaded.some((item) => item.selector === selector) ||
+      this.loading.includes(selector)
+    ) {
+      return;
+    }
+
+    this.loading.push(selector);
+
     const promises = loadStrategies(strategy, selector);
 
     // lazy load the component
@@ -39,20 +57,56 @@ export default class ComponentFactory extends BoosterFactory {
    * @param promises
    */
   importLocal(component, selector, promises) {
-    Promise.all(promises).then(() => {
-      // 1. Import path must be relative
-      // 2. Do not use @alias's
-      // 3. Must have a hardcoded extension
-      import(`../components/local/${component}.js`).then((lazyComponent) => {
-        let instance = new lazyComponent.default(selector);
+
+    Promise.all(promises)
+      .then(() => {
+
+        if (!document.querySelector(selector)) {
+          return null;
+        }
+
+        // 1. Import path must be relative
+        // 2. Do not use @alias's
+        // 3. Must have a hardcoded extension
+        return import(`../components/local/${component}.js`);
+      }).then((lazyComponent) => {
+
+        if (!lazyComponent) {
+          return;
+        }
+        const ComponentClass = lazyComponent.default;
+
+        // Do we have a default export?
+        if (typeof ComponentClass !== 'function') {
+          throw new TypeError(`Booster Pack: component ${component} does not export a default class.`);
+        }
+
+        // Component is still in the dom after waiting for load strategy?
+        if (!document.querySelector(selector)) {
+          return;
+        }
+
+        const instance = new ComponentClass(selector);
         instance.mounted = true;
+        try {
+          instance.mount?.();
+        } catch (error) {
+          instance.mounted = false;
+          throw error;
+        }
+
         this.loaded.push({
           name: component,
           selector: selector,
           instance: instance,
         });
+      })
+      .catch((error) => {
+        console.error(`Booster Pack: failed to load component ${component}.`, error);
+      })
+      .finally(() => {
+        this.loading = this.loading.filter(item => !(item === selector));
       });
-    });
   }
 
   /**

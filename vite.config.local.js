@@ -72,10 +72,10 @@ export default defineConfig(({ command, mode }) => {
         plugins: plugins,
         resolve: {
             alias: {
-                '@': path.resolve(__dirname, 'src'),
-                '@css': path.resolve(__dirname, 'src/styles'),
-                '@js': path.resolve(__dirname, 'src/scripts'),
-                '@assets': path.resolve(__dirname, 'src/assets'),
+                '@': path.resolve(import.meta.dirname, 'src'),
+                '@css': path.resolve(import.meta.dirname, 'src/styles'),
+                '@js': path.resolve(import.meta.dirname, 'src/scripts'),
+                '@assets': path.resolve(import.meta.dirname, 'src/assets'),
             },
         },
         server: {
@@ -89,9 +89,9 @@ export default defineConfig(({ command, mode }) => {
                     "**/storage/**",
                     "**/web/**",
                     "**/vendor/**",
-                    `${__dirname}/.idea/**`,
-                    `${__dirname}/.stylelintcache/**`,
-                    `${__dirname}/.eslintcache/**`
+                    `${import.meta.dirname}/.idea/**`,
+                    `${import.meta.dirname}/.stylelintcache/**`,
+                    `${import.meta.dirname}/.eslintcache/**`
                 ],
             },
         }

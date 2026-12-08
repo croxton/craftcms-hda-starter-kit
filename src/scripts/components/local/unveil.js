@@ -31,7 +31,6 @@ export default class Unveil extends Booster {
 
   constructor(elm) {
     super(elm);
-    this.mount();
   }
 
   mount() {

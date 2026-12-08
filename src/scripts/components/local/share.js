@@ -5,7 +5,6 @@ export default class Share extends Booster {
 
   constructor(elm) {
     super(elm);
-    this.mount();
   }
 
   mount() {

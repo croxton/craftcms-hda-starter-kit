@@ -19,6 +19,14 @@ export default {
                 ]
             }
         ],
+        "at-rule-prelude-no-invalid": [
+            true,
+            {
+                "ignoreAtRules": [
+                    "apply"
+                ]
+            }
+        ],
         "at-rule-no-unknown": [
             true,
             {

@@ -20,17 +20,14 @@ class Revision {
       if (revision) {
         // the revision value currently loaded for this client
         let currentRevision = revision;
-        let metaRev = document.querySelector('meta[name="application-name"]');
+        const metaRev = document.querySelector('meta[name="application-name"]');
         if (metaRev) {
           currentRevision = metaRev.dataset.revision;
-          metaRev = null;
         }
 
         // New revision deployed, so we need to hard refresh - alert user with a dialog
         if (currentRevision !== revision) {
-          let html = document.getElementsByTagName('html')[0];
-          html.classList.add('is-revision');
-          html = null;
+          document.documentElement.classList.add('is-revision');
         }
       }
     });

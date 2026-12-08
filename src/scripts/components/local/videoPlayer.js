@@ -43,7 +43,6 @@ export default class VideoPlayer extends Booster {
     super(elm);
     this.videoMount = document.querySelector(elm);
     this.videoPlayer = this.videoMount.querySelector('.c-video__player');
-    this.mount();
   }
 
   mount() {
@@ -192,9 +191,8 @@ export default class VideoPlayer extends Booster {
       this.videoPlayer.innerHTML = null;
 
       // remove listeners on play button
-      let videoBtn = this.videoMount.querySelector('.c-video__btn');
+      const videoBtn = this.videoMount.querySelector('.c-video__btn');
       videoBtn.clearEventListeners();
-      videoBtn = null;
 
       // remove instance
       this.playerInstance.destroy();
