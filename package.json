@@ -32,19 +32,24 @@
     "eslint": "9.39.4",
     "eslint-plugin-compat": "7.0.1",
     "eslint-plugin-vue": "10.6.2",
-    "postcss": "8.5.15",
+    "postcss": "8.5.23",
     "stylelint": "17.6.0",
     "stylelint-config-recommended": "18.0.0",
     "stylelint-config-recommended-vue": "1.6.1",
     "stylelint-order": "8.1.1",
     "tailwindcss": "4.2.2",
-    "vite": "7.3.2",
+    "vite": "7.3.8",
     "vite-plugin-checker": "0.12.0",
     "vite-plugin-dynamic-import": "1.6.0",
     "vite-plugin-eslint": "1.8.1",
     "vite-plugin-mkcert": "1.17.10",
     "vite-plugin-static-copy": "3.4.0",
     "vue-eslint-parser": "10.4.0"
+  },
+  "overrides": {
+    "stylelint-config-recommended-vue": {
+      "stylelint-config-html": "^1.1.0"
+    }
   },
   "browserslist": [
     "> 0.5%",

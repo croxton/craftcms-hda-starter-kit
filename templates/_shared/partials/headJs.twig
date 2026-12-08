@@ -2,7 +2,9 @@
 {% do sprig.setRegisterScript(false) %}
 
 {# Use a local copy of htmx in production, rather than rely on a CDN #}
-<script defer src="https://cdn.jsdelivr.net/gh/bigskysoftware/htmx/src/htmx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"
+        integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
+        crossorigin="anonymous"></script>
 
 {# Include our bundle #}
 {{ craft.vite.script("src/scripts/main.js", false) }}
