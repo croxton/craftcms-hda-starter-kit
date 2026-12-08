@@ -56,7 +56,10 @@ export default class Start {
   // @see https://async-alpine.dev/
   asyncAlpineComponents() {
     Alpine.plugin(AsyncAlpine);
+
+    // register async components before starting Alpine
+    Alpine.asyncData('message', () => import('../components/alpine/message.js'));
+
     Alpine.start();
-      Alpine.asyncData('message', () => import('../components/alpine/message.js'));
   }
 }

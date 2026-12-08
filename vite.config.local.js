@@ -14,9 +14,8 @@ export default defineConfig(({ command, mode }) => {
     let plugins = [
         tailwindcss(),
         dynamicImport(),
-        legacy({
-            targets: ['defaults', 'not IE 11']
-        }),
+        // targets come from the browserslist in package.json
+        legacy(),
         checker({
             eslint: {
                 lintCommand: 'eslint "./src/scripts/**/*.{vue,js,jsx,mjs}"',
@@ -44,7 +43,7 @@ export default defineConfig(({ command, mode }) => {
             emptyOutDir: true,
             manifest: true,
             outDir: './web/dist/',
-            rollupOptions: {
+            rolldownOptions: {
                 input: {
                     app: './src/scripts/main.js',
                 },

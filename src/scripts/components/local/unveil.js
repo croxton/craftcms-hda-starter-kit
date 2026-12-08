@@ -27,6 +27,7 @@
 import { Booster } from 'htmx-booster-pack';
 
 export default class Unveil extends Booster {
+  // every image being waited on, across all veils
   images = [];
 
   constructor(elm) {
@@ -36,35 +37,21 @@ export default class Unveil extends Booster {
   mount() {
     const veils = document.querySelectorAll(this.elm + ':not(.is-loaded)');
     veils.forEach((veil) => {
+      let images;
       if (veil.dataset.unveil) {
         // wait for any image(s) matching the given selector
-        this.images = document.querySelectorAll(veil.dataset.unveil);
+        images = [...document.querySelectorAll(veil.dataset.unveil)];
+      } else if (veil.tagName === 'IMG') {
+        // wait for self to load if it's an image
+        images = [veil];
       } else {
-        if (veil.tagName === 'IMG') {
-          // wait for self to load if it's an image
-          this.images = [veil];
-        } else {
-          // or, wait for any image(s) found inside the veil
-          this.images = veil.querySelectorAll('img');
-        }
+        // or, wait for any image(s) found inside the veil
+        images = [...veil.querySelectorAll('img')];
       }
-      if (this.images) {
-        this.waitForAllImages().then(() => {
-          veil.classList.add('is-loaded');
-          veil = null;
-        });
-      }
-    });
-  }
+      this.images.push(...images);
 
-  waitForAllImages() {
-    let promises = [];
-    this.images.forEach((img) => {
-      promises.push(this.waitForImage(img));
-    });
-    return new Promise((resolve) => {
-      Promise.all(promises).then(() => {
-        resolve();
+      Promise.all(images.map((img) => this.waitForImage(img))).then(() => {
+        veil.classList.add('is-loaded');
       });
     });
   }
@@ -74,25 +61,31 @@ export default class Unveil extends Booster {
       if (img.complete && img.naturalHeight > 0 && img.naturalWidth > 0) {
         // cached image
         resolve();
-      } else {
-        img.loadHandler = (e) => {
-          if (img.naturalHeight > 0 && img.naturalWidth > 0) {
-            resolve();
-          }
-        };
-        // standard image load
-        img.addEventListener('load', img.loadHandler);
-
-        // lazyloaded image
-        // => requires lazysizes: https://github.com/aFarkas/lazysizes)
-        img.addEventListener('lazybeforeunveil', img.loadHandler);
+        return;
       }
+
+      img.loadHandler = () => {
+        if (img.naturalHeight > 0 && img.naturalWidth > 0) {
+          resolve();
+        }
+      };
+      // don't keep the veil hidden forever if an image fails to load
+      img.errorHandler = () => resolve();
+
+      // standard image load
+      img.addEventListener('load', img.loadHandler);
+      img.addEventListener('error', img.errorHandler);
+
+      // lazyloaded image
+      // => requires lazysizes: https://github.com/aFarkas/lazysizes)
+      img.addEventListener('lazybeforeunveil', img.loadHandler);
     });
   }
 
   unmount() {
     this.images.forEach((img) => {
       img.removeEventListener('load', img.loadHandler);
+      img.removeEventListener('error', img.errorHandler);
       img.removeEventListener('lazybeforeunveil', img.loadHandler);
     });
     this.images = [];

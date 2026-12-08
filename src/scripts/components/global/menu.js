@@ -5,42 +5,58 @@
 class Menu {
   constructor() {
     const menuButtons = document.querySelectorAll('.c-menu a');
-    let self = this;
 
-    // Mark current page with aria-current="page"
+    // Mark current links with an 'is-current' class, and the exact page with aria-current
     htmx.on('htmx:pushedIntoHistory', (htmxEvent) => {
-      self.manageMenuState(menuButtons, String(htmxEvent.detail.path));
+      this.manageMenuState(menuButtons, String(htmxEvent.detail.path));
     });
 
     htmx.on('htmx:historyRestore', (htmxEvent) => {
-      self.manageMenuState(menuButtons, String(htmxEvent.detail.path));
+      this.manageMenuState(menuButtons, String(htmxEvent.detail.path));
     });
 
     // initial state
-    self.manageMenuState(menuButtons, window.location.href);
+    this.manageMenuState(menuButtons, window.location.href);
+  }
+
+  /**
+   * Normalise a URL to its pathname, without a trailing slash
+   *
+   * @param {string} url
+   * @returns {string|null} null for links to other websites
+   */
+  pathOf(url) {
+    const parsed = new URL(url, window.location.origin);
+    if (parsed.origin !== window.location.origin) {
+      return null;
+    }
+    return parsed.pathname.replace(/\/+$/, '') || '/';
   }
 
   manageMenuState(menuButtons, requestedUrl) {
-    const root = location.protocol + '//' + location.host;
+    const requestedPath = this.pathOf(requestedUrl);
 
-    // normalise requested URL
-    if (requestedUrl.startsWith('/')) {
-      requestedUrl = root + requestedUrl;
-    }
+    menuButtons.forEach((button) => {
+      const buttonPath = this.pathOf(button.href);
 
-    for (let i = 0; i < menuButtons.length; i++) {
-      let buttonUrl = menuButtons[i].href;
-      if (buttonUrl) {
-        if (buttonUrl.startsWith('/')) {
-          buttonUrl = root + buttonUrl;
-        }
-        if (requestedUrl.startsWith(buttonUrl)) {
-          menuButtons[i].setAttribute('aria-current', 'page');
-        } else {
-          menuButtons[i].removeAttribute('aria-current');
-        }
+      // the link points to exactly this page
+      const isPage = buttonPath !== null && buttonPath === requestedPath;
+
+      // the link is for this page or a parent section of it
+      // (the homepage only matches itself)
+      const isCurrent =
+        isPage ||
+        (buttonPath !== null && buttonPath !== '/' && requestedPath.startsWith(buttonPath + '/'));
+
+      button.classList.toggle('is-current', isCurrent);
+
+      // aria-current="page" is only valid for the link to the current page itself
+      if (isPage) {
+        button.setAttribute('aria-current', 'page');
+      } else {
+        button.removeAttribute('aria-current');
       }
-    }
+    });
   }
 }
 

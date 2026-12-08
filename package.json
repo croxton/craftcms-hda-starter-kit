@@ -17,6 +17,7 @@
     "async-alpine": "2.0.3",
     "htmx-booster-pack": "1.3.0",
     "lazysizes": "5.3.2",
+    "leaflet": "1.9.4",
     "pubsub-js": "1.9.5",
     "vue": "3.5.46"
   },
@@ -25,12 +26,9 @@
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
     "@tailwindcss/vite": "4.3.5",
-    "@vitejs/plugin-basic-ssl": "2.3.0",
     "@vitejs/plugin-legacy": "8.2.4",
     "@vitejs/plugin-vue": "6.0.11",
-    "autoprefixer": "10.7.1",
     "cross-env": "10.1.0",
-    "esbuild": "0.28.2",
     "eslint": "10.16.0",
     "eslint-plugin-compat": "7.0.2",
     "eslint-plugin-vue": "10.12.1",
@@ -43,7 +41,6 @@
     "vite": "8.4.0",
     "vite-plugin-checker": "1.1.0",
     "vite-plugin-dynamic-import": "1.6.0",
-    "vite-plugin-eslint": "1.8.1",
     "vite-plugin-mkcert": "2.1.0",
     "vite-plugin-static-copy": "4.1.1",
     "vue-eslint-parser": "10.4.2"

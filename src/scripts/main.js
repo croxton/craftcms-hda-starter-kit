@@ -25,9 +25,6 @@ if (typeof htmx != 'undefined') {
 // Bootstrap our js framework
 new Start();
 
-// Accept HMR as per: https://vitejs.dev/guide/api-hmr.html
-if (import.meta.hot) {
-  import.meta.hot.accept(() => {
-    console.log('HMR');
-  });
-}
+// No HMR accept() here: re-running this module would initialise htmx and
+// the global components a second time. Vite falls back to a full reload for
+// JS changes; CSS changes are still hot-replaced.

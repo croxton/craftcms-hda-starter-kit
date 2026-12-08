@@ -5,7 +5,7 @@
 /*!
  * Viewport
  * @description creates a container filling the height of the viewport, optionally accounting for a fixed header
- * Custom property --windowHeight is set in JS, preventing subsequent resize on vertical scroll on iOS (due to address bar hiding)
+ * Set --windowHeight (e.g. to var(--1svh) * 100, see components/global/viewport.js) to prevent resizing on vertical scroll on iOS (due to address bar hiding)
  * @author Mark Croxton @croxton
  */
 

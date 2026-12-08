@@ -158,9 +158,15 @@ export default class ComponentFactory extends BoosterFactory {
   importVue(el, component, selector, promises, load) {
     // props
     let options = {};
-    let optionsFromAttribute = el.getAttribute('data-options');
+    const optionsFromAttribute = el.getAttribute('data-options');
     if (optionsFromAttribute) {
-      options = JSON.parse(optionsFromAttribute);
+      try {
+        options = JSON.parse(optionsFromAttribute);
+      } catch (error) {
+        console.error(`Booster Pack: invalid data-options JSON for Vue component ${component}.`, error);
+        load.done();
+        return;
+      }
     }
 
     Promise.all(promises)

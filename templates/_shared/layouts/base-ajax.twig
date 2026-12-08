@@ -2,7 +2,12 @@
 {% block html %}
     <!DOCTYPE html>
     <html lang="{{ currentSite.language }}" class="no-js">
-    <head></head>
+    <head>
+        {# Metadata and title only: htmx swaps the title, metadata.js swaps the rest #}
+        {% block headMeta %}
+            {% include '_shared/partials/headMeta' %}
+        {% endblock %}
+    </head>
 
     <body id="body" hx-ext="ajax-header,component">
 
@@ -15,7 +20,7 @@
 
             {# Content #}
             {% block content %}
-                {# exit 404 #}
+                {% exit 404 %}
             {% endblock %}
 
             {# Content footer #}

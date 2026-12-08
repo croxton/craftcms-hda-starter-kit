@@ -16,8 +16,20 @@ export default class Share extends Booster {
       title: 'My page',
       label: 'Share on',
       device: 'Share using device sharing',
-      url: '#',
+      url: window.location.href,
     };
+
+    // override the defaults with options from the data-options attribute
+    const optionsFromAttribute = this.shareMount.dataset.options;
+    if (optionsFromAttribute) {
+      try {
+        this.options = { ...this.options, ...JSON.parse(optionsFromAttribute) };
+      } catch (error) {
+        console.error('Share: invalid data-options JSON.', error);
+      }
+    }
+    // copy the array, as unavailable options are removed from it below
+    this.options.share = [...this.options.share];
 
     // we need to remove any DOM changes if the page was restored from history cache
     this.shareMount.innerHTML = '';
@@ -132,9 +144,8 @@ export default class Share extends Booster {
 
   unmount() {
     if (this.mounted) {
-      // remove markup and event listeners
+      // remove markup (and with it, the buttons' event listeners)
       this.shareMount.innerHTML = '';
-      this.shareMount.clearEventListeners();
       this.shareMount = null;
     }
   }

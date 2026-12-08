@@ -5,7 +5,7 @@ A solid platform for front-end development when using Craft CMS as a backend, fo
 Includes a working demo featuring full page transitions and example `Alpine.js`, `Vue 3` and vanilla JS components.
 
 * [Craft CMS](https://craftcms.com/) (v5)
-* [Vite](https://vitejs.dev/) (v6) - provides a robust ES6 development environment with script and style injection (HMR, file watching).
+* [Vite](https://vitejs.dev/) (v8) - provides a robust ES6 development environment with script and style injection (HMR, file watching).
 * [htmx](https://htmx.org/) (v2) + [Booster Pack](https://github.com/croxton/htmx-booster-pack) (v1) for HTML-over-the-wire 
 * [Tailwind CSS](https://tailwindcss.com/) (v4) for utility-first CSS.
 * [Alpine.js](https://alpinejs.dev/) (v3) + [Async Alpine](https://github.com/Accudio/async-alpine) (v2) for composing behaviour directly in markup, with support for asynchronous on-demand components.
@@ -19,7 +19,7 @@ Includes a working demo featuring full page transitions and example `Alpine.js`,
 
 ## Requirements
 
-* Node.js 20+
+* Node.js 20.19+ or 22.12+
 * PHP 8.2+
 * MySQL 8.0.17+ using InnoDB, MariaDB 10.4.6+, or PostgreSQL 13+
 * Composer 2.0+
@@ -40,6 +40,14 @@ cd my-project
 rm -rf .git
 # (Optional) Start a new repository:
 git init .
+```
+
+### Commit your project config
+
+The starter kit's `.gitignore` excludes `/config/project`, so the kit itself doesn't ship a project config. Craft deployments rely on project config, so once you've started a new project from this kit, remove this line from `.gitignore` and commit `config/project`:
+
+```
+/config/project
 ```
 
 ### Option 1: DDEV (recommended)
@@ -142,7 +150,7 @@ Update the `PRIMARY_SITE_URL` to the host you created, e.g. `https://my-website.
 
 #### 4. Install Node packages
 ```bash
-# Use Node 20.x or later
+# Use Node 20.19+ or 22.12+
 npm ci
 ````
 
@@ -160,7 +168,6 @@ php craft plugin/install ckeditor
 php craft plugin/install image-resizer
 php craft plugin/install imgixer
 php craft plugin/install postmark
-php craft plugin/install preparse-field
 php craft plugin/install sprig
 php craft plugin/install vite
 ```

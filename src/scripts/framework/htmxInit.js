@@ -17,14 +17,20 @@ export default class HtmxInit {
     // lock down htmx
     htmx.config.selfRequestsOnly = true;
     htmx.config.allowScriptTags = false;
-    htmx.config.scrollIntoViewOnBoost = false
+    htmx.config.scrollIntoViewOnBoost = false;
 
     // handle boosted link clicks for current page
     htmx.on('htmx:beforeRequest', (event) => {
       if (event.detail.boosted) {
         // Trying to load current page?
-        let thisPage = window.location.href.replace(/\/+$/, '');
-        let requestedPage = event.detail.pathInfo.requestPath.replace(/\/+$/, '');
+        // compare full URLs: link paths may be relative or absolute
+        const normalise = (url) => {
+          const parsed = new URL(url, window.location.href);
+          parsed.hash = '';
+          return parsed.href.replace(/\/+$/, '');
+        };
+        const thisPage = normalise(window.location.href);
+        const requestedPage = normalise(event.detail.pathInfo.requestPath);
         if (thisPage === requestedPage) {
           // scroll to top
           window.scrollTo({top: 0, behavior: 'smooth'});
@@ -35,41 +41,30 @@ export default class HtmxInit {
       }
     });
 
-    // handle response error
-    htmx.on('htmx:responseError', (event) => {
-      // hard redirect to final path, to let Craft handle it
-      let path = event.detail.pathInfo.finalRequestPath ?? event.detail.pathInfo.finalPath ?? null;
-      if (path) {
-        try {
-          let redirectUrl = new URL(path);
-          if (redirectUrl) {
-            if (redirectUrl.origin === window.location.origin) {
-              window.location.href = path;
-            }
-          }
-        } catch (e) {
-          // ignore
-        }
+    // handle response and swap errors on page navigations:
+    // hard redirect to the final path, to let Craft handle it.
+    // Partial requests (e.g. Sprig components) are left alone.
+    const redirectOnError = (event) => {
+      if (!event.detail.boosted) {
+        return;
       }
-    });
-
-    // handle swap error
-    htmx.on('htmx:swapError', (event) => {
-      // hard redirect to final path, to let Craft handle it
-      let path = event.detail.pathInfo.finalRequestPath ?? event.detail.pathInfo.finalPath ?? null;
-      if (path) {
-        try {
-          let redirectUrl = new URL(path);
-          if (redirectUrl) {
-            if (redirectUrl.origin === window.location.origin) {
-              window.location.href = path;
-            }
-          }
-        } catch (e) {
-          // ignore
-        }
+      const pathInfo = event.detail.pathInfo ?? {};
+      const path = pathInfo.responsePath ?? pathInfo.finalRequestPath ?? null;
+      if (!path) {
+        return;
       }
-    });
+      try {
+        // paths are usually relative, so resolve them against this site
+        const redirectUrl = new URL(path, window.location.origin);
+        if (redirectUrl.origin === window.location.origin) {
+          window.location.href = redirectUrl.href;
+        }
+      } catch (e) {
+        // ignore
+      }
+    };
+    htmx.on('htmx:responseError', redirectOnError);
+    htmx.on('htmx:swapError', redirectOnError);
 
     // This extension adds the X-Requested-With header to requests with the value "XMLHttpRequest".
     htmx.defineExtension('ajax-header', {

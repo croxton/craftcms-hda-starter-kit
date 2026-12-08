@@ -16,7 +16,7 @@ img.lazyload:not([src]):not([data-lazy-custom]) {
   opacity: 0 ! important;
 }
 
-.lazyloaded:not([data-sal]):not([data-lazy-custom]) {
+.lazyloaded:not([data-lazy-custom]) {
   opacity: 1;
   transition: opacity 1s ease;
 }

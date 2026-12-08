@@ -602,11 +602,11 @@
         },
         {
             "name": "craftcms/ckeditor",
-            "version": "5.11.0",
+            "version": "5.11.1",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/craftcms/ckeditor/zipball/392390c00ea038dd9d947fbe48989854c921c7df",
-                "reference": "392390c00ea038dd9d947fbe48989854c921c7df",
+                "url": "https://api.github.com/repos/craftcms/ckeditor/zipball/967bd8818f5f88108d1f49300262c38682cbaef3",
+                "reference": "967bd8818f5f88108d1f49300262c38682cbaef3",
                 "shasum": ""
             },
             "require": {
@@ -651,7 +651,7 @@
                 "docs": "https://github.com/craftcms/ckeditor/blob/5.x/README.md",
                 "rss": "https://github.com/craftcms/ckeditor/commits/5.x.atom"
             },
-            "time": "2026-12-03T00:03:55+00:00"
+            "time": "2026-12-08T05:56:13+00:00"
         },
         {
             "name": "craftcms/cms",

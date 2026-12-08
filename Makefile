@@ -67,13 +67,12 @@ install-craft: up
 	@echo ""
 	@echo "Installing plugins..."
 # 👇 You can expand this list of plugins however you like.
-# Just remember to update requirements in composer.json.default
+# Just remember to update requirements in composer.json
 
 	@ddev exec php craft plugin/install ckeditor
 	@ddev exec php craft plugin/install image-resizer
 	@ddev exec php craft plugin/install imgixer
 	@ddev exec php craft plugin/install postmark
-	@ddev exec php craft plugin/install preparse-field
 	@ddev exec php craft plugin/install sprig
 	@ddev exec php craft plugin/install vite
 
