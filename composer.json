@@ -4,7 +4,6 @@
     "craftcms/cms": "^5.12.5",
     "craftcms/postmark": "^3.2.0",
     "croxton/imgixer": "^3.0.1",
-    "jalendport/craft-preparse": "^3.0.0-alpha.2",
     "nystudio107/craft-vite": "^5.0.2",
     "putyourlightson/craft-sprig": "^3.7.3",
     "verbb/image-resizer": "^4.0.21",

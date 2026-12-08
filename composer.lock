@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "71ada101605b2b58956fad72d4f4f0b4",
+    "content-hash": "7a4dfd34b6355fd297169a04cf6169f7",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2516,69 +2516,6 @@
                 "imgix"
             ],
             "time": "2019-08-29T23:30:57+00:00"
-        },
-        {
-            "name": "jalendport/craft-preparse",
-            "version": "3.0.0-alpha.2",
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jalendport/craft-preparse/zipball/a6a7daa904f7a6d4d491bb54290ea7bd4f723e4d",
-                "reference": "a6a7daa904f7a6d4d491bb54290ea7bd4f723e4d",
-                "shasum": ""
-            },
-            "require": {
-                "craftcms/cms": "^5.0.0",
-                "nystudio107/craft-code-editor": "^1.0.0",
-                "php": "^8.2.0"
-            },
-            "type": "craft-plugin",
-            "extra": {
-                "name": "Preparse",
-                "handle": "preparse-field",
-                "schemaVersion": "1.1.0",
-                "hasCpSettings": false,
-                "hasCpSection": false,
-                "changelogUrl": "https://github.com/jalendport/craft-preparse/blob/master/CHANGELOG.md",
-                "components": {
-                    "preparseFieldService": "jalendport\\preparse\\services\\PreparseFieldService"
-                },
-                "class": "jalendport\\preparse\\PreparseField"
-            },
-            "autoload": {
-                "psr-4": {
-                    "jalendport\\preparse\\": "src/",
-                    "aelvan\\preparsefield\\": "src/",
-                    "besteadfast\\preparsefield\\": "src/"
-                }
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jalen Davenport",
-                    "homepage": "https://jalendport.com/"
-                },
-                {
-                    "name": "André Elvan",
-                    "homepage": "https://www.vaersaagod.no"
-                }
-            ],
-            "description": "A fieldtype that parses Twig when an element is saved and saves the result as plain text.",
-            "keywords": [
-                "cms",
-                "craft",
-                "craft-plugin",
-                "craftcms",
-                "fieldtype",
-                "preparse",
-                "twig"
-            ],
-            "support": {
-                "docs": "https://github.com/jalendport/craft-preparse/blob/master/README.md",
-                "issues": "https://github.com/jalendport/craft-preparse/issues"
-            },
-            "time": "2024-07-15T15:17:34+00:00"
         },
         {
             "name": "lcobucci/jwt",
@@ -10475,9 +10412,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "jalendport/craft-preparse": 15
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {},
