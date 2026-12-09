@@ -429,8 +429,6 @@ export default class MyThing extends Booster {
         this.options = {
             message: "Hi, I'm thing",
         };
-
-        this.mount();
     }
 
     mount() {
